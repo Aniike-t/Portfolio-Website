@@ -4,13 +4,14 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: "/", // Crucial for deployment to platforms like GitHub Pages.
+  base: "/",
   server: {
-    port: 3000, // Optional: Set a specific port for development
+    port: 3000,
   },
   build: {
-        outDir: 'dist',  // default folder
-        assetsDir: 'assets',  // assets subfolder
-        emptyOutDir: true,    // Clear output directory on build.
-    },
+    outDir: 'dist',
+    assetsDir: 'assets',
+    emptyOutDir: true,
+    sourcemap: true,
+  },
 });

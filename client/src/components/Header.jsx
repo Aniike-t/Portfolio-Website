@@ -14,13 +14,12 @@ function Header() {
   };
 
   return (
-    <header className={`header-container fade-in ${isMenuOpen ? 'menu-active' : ''}`}>
-      <div className="logo-io" onClick={() => window.location.href = '#home'}>AM</div>
+    <header className={`header-container ${isMenuOpen ? 'menu-active' : ''}`}>
+      <a href="#home" className="logo-io" aria-label="Aniket Mahajan Portfolio Home">AM</a>
 
-      <nav className={`navbar-io ${isMenuOpen ? 'nav-active' : ''}`}>
+      <nav className={`navbar-io ${isMenuOpen ? 'nav-active' : ''}`} aria-label="Main Navigation">
         <a href="#home" onClick={closeMenu}>Home</a>
         <a href="#about" onClick={closeMenu}>About</a>
-        {/* <a href="#grepnow" onClick={closeMenu}>gREP</a> */}
         <a href="#projects" onClick={closeMenu}>Projects</a>
         <a href="#websites" onClick={closeMenu}>Websites</a>
         <a href="#experience" onClick={closeMenu}>Experience</a>
@@ -28,13 +27,17 @@ function Header() {
       </nav>
 
       <div className="header-actions">
-        <button className="register-btn header-cta" onClick={() => window.location.href = '#contact'}>
+        <a href="#contact" className="register-btn header-cta" aria-label="Jump to contact section">
           Let's Talk
-        </button>
+        </a>
 
-
-        <button className="mobile-toggle" onClick={toggleMenu} aria-label="Toggle Navigation">
-          {isMenuOpen ? <FaTimes /> : <FaBars />}
+        <button 
+          className="mobile-toggle" 
+          onClick={toggleMenu} 
+          aria-label="Toggle Navigation Menu"
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
       </div>
     </header>

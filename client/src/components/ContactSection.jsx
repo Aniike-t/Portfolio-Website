@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaPaperPlane, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaBriefcase, FaCode, FaRocket } from 'react-icons/fa';
+import { FaPaperPlane, FaEnvelope, FaPhoneAlt, FaBriefcase, FaCode, FaRocket } from 'react-icons/fa';
 import './ContactSection.css';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
@@ -42,7 +42,7 @@ const ContactSection = () => {
             <div className="contact-v2-grid">
                 <div className="contact-v2-info">
                     <div className="contact-badge">
-                        <span className="pulse-dot"></span>
+                        <span className="pulse-dot" aria-hidden="true"></span>
                         OPEN FOR OPPORTUNITIES
                     </div>
                     <h2 className="contact-v2-title">
@@ -55,26 +55,26 @@ const ContactSection = () => {
 
                     <div className="availability-grid">
                         <div className="avail-item">
-                            <FaCode /> <span>Freelance</span>
+                            <FaCode aria-hidden="true" /> <span>Freelance</span>
                         </div>
                         <div className="avail-item">
-                            <FaRocket /> <span>Collaboration</span>
+                            <FaRocket aria-hidden="true" /> <span>Collaboration</span>
                         </div>
                         <div className="avail-item">
-                            <FaBriefcase /> <span>Full-Time Hire</span>
+                            <FaBriefcase aria-hidden="true" /> <span>Full-Time Hire</span>
                         </div>
                     </div>
 
                     <div className="contact-cards">
-                        <a href="mailto:aniketvm1104@gmail.com" className="c-card">
-                            <div className="c-icon-box"><FaEnvelope /></div>
+                        <a href="mailto:aniketvm1104@gmail.com" className="c-card" aria-label="Send email to aniketvm1104@gmail.com">
+                            <div className="c-icon-box" aria-hidden="true"><FaEnvelope aria-hidden="true" /></div>
                             <div className="c-info">
                                 <span>Email</span>
                                 <strong>aniketvm1104@gmail.com</strong>
                             </div>
                         </a>
-                        <a href="tel:+917738185520" className="c-card">
-                            <div className="c-icon-box"><FaPhoneAlt /></div>
+                        <a href="tel:+917738185520" className="c-card" aria-label="Call +91 7738185520">
+                            <div className="c-icon-box" aria-hidden="true"><FaPhoneAlt aria-hidden="true" /></div>
                             <div className="c-info">
                                 <span>Mobile</span>
                                 <strong>+91 7738185520</strong>
@@ -90,34 +90,67 @@ const ContactSection = () => {
                             <p className="contact-loading-text">Sending your message…</p>
                         </div>
                     )}
-                    <form className="contact-v2-form" onSubmit={handleSubmit}>
+                    <form 
+                        className="contact-v2-form" 
+                        onSubmit={handleSubmit} 
+                        aria-label="Contact Aniket Mahajan"
+                        toolname="send_contact_message"
+                        tooldescription="Send a contact inquiry, collaboration message, or hiring opportunity to Aniket Mahajan"
+                    >
                         <div className="form-row">
                             <div className="input-group">
-                                <label>Name <span className="required-star">*</span></label>
-                                <input type="text" name="name" placeholder="John Doe" required />
+                                <label htmlFor="contact-name">Name <span className="required-star">*</span></label>
+                                <input 
+                                    type="text" 
+                                    id="contact-name" 
+                                    name="name" 
+                                    placeholder="John Doe" 
+                                    required 
+                                    toolparamdescription="Full name of the sender or recruiter"
+                                />
                             </div>
                         </div>
                         <div className="form-row">
                             <div className="input-group">
-                                <label>Email Address <span className="required-star">*</span></label>
-                                <input type="email" name="email" placeholder="john@example.com" required />
+                                <label htmlFor="contact-email">Email Address <span className="required-star">*</span></label>
+                                <input 
+                                    type="email" 
+                                    id="contact-email" 
+                                    name="email" 
+                                    placeholder="john@example.com" 
+                                    required 
+                                    toolparamdescription="Email address of the sender for communication"
+                                />
                             </div>
                             <div className="input-group">
-                                <label>Mobile</label>
-                                <input type="text" name="mobile" placeholder="+1 (234) 567..." />
+                                <label htmlFor="contact-mobile">Mobile</label>
+                                <input 
+                                    type="text" 
+                                    id="contact-mobile" 
+                                    name="mobile" 
+                                    placeholder="+1 (234) 567..." 
+                                    toolparamdescription="Optional phone or WhatsApp contact number"
+                                />
                             </div>
                         </div>
                         <div className="input-group">
-                            <label>Message <span className="required-star">*</span></label>
-                            <textarea name="message" placeholder="I have a project idea regarding NLP..." rows="4" required></textarea>
+                            <label htmlFor="contact-message">Message <span className="required-star">*</span></label>
+                            <textarea 
+                                id="contact-message" 
+                                name="message" 
+                                placeholder="I have a project idea regarding NLP..." 
+                                rows="4" 
+                                required
+                                toolparamdescription="The project details, role opportunity, or message for Aniket"
+                            ></textarea>
                         </div>
 
-                        <button type="submit" className="contact-submit" disabled={isSubmitting}>
-                            {isSubmitting ? 'SENDING...' : 'SEND MESSAGE'} <FaPaperPlane />
+                        <button type="submit" className="contact-submit" disabled={isSubmitting} aria-label="Send contact message">
+                            {isSubmitting ? 'SENDING...' : 'SEND MESSAGE'} <FaPaperPlane aria-hidden="true" />
                         </button>
 
                         {status && (
-                            <div className={`form-feedback ${status.includes('received') ? 'success' : 'error'}`}>
+                            <div className={`form-feedback ${status.includes('received') ? 'success' : 'error'}`} role="status">
                                 {status}
                             </div>
                         )}

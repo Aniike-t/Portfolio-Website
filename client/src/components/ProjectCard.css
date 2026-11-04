@@ -60,7 +60,7 @@
     transition: transform 0.4s ease;
 }
 
-.card-top {
+.project-card-v2 .card-top {
     position: absolute;
     top: 2.5rem;
     left: 2.5rem;
@@ -151,7 +151,7 @@
     .card-content-v2 {
         padding: 0.8rem;
     }
-    .card-top {
+    .project-card-v2 .card-top {
         top: 0.8rem;
         left: 0.8rem;
         right: 0.8rem;
@@ -180,7 +180,7 @@
     .card-content-v2 {
         padding: 0.6rem;
     }
-    .card-top {
+    .project-card-v2 .card-top {
         top: 0.6rem;
         left: 0.6rem;
         right: 0.6rem;

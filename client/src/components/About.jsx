@@ -105,7 +105,7 @@ const AboutMe = () => {
   return (
     <div className="about-container-v2 fade-in">
       <div className="about-header-section">
-        <h1 className="io-title">Engineering</h1>
+        <h2 className="io-title">Engineering</h2>
       </div>
 
       <div className="about-content-grid">
@@ -119,7 +119,7 @@ const AboutMe = () => {
           </div>
 
           <div className="about-card journey-card">
-            <h3><div className="card-icon"><MdSchool /></div>Academics</h3>
+            <h3><div className="card-icon" aria-hidden="true"><MdSchool aria-hidden="true" /></div>Academics</h3>
             <div className="academic-grid">
               <div className="academic-item">
                 <span className="degree">B.E. in Information Technology</span>
@@ -140,11 +140,19 @@ const AboutMe = () => {
         <div className="skills-bento">
           {categories.map((cat, idx) => (
             <div key={idx} className="skill-group">
-              <h4>{cat.title}</h4>
+              <h3 className="skill-group-title">{cat.title}</h3>
               <div className="skill-icons-row">
                 {cat.icons.map((item, i) => (
                   <div key={i} className="skill-item-io" style={{ '--accent': item.color }}>
-                    <span className="s-icon">{item.icon}</span>
+                    <span className="s-icon">
+                      {React.isValidElement(item.icon)
+                        ? React.cloneElement(item.icon, {
+                            role: 'img',
+                            'aria-label': `${item.name} icon`,
+                            title: item.name
+                          })
+                        : item.icon}
+                    </span>
                     <span className="s-name">{item.name}</span>
                   </div>
                 ))}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ards-project/ard-spec/main/spec/schemas/ard-entry.schema.json",
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:aniketmahajan.vercel.app:tool:contact-form",
+      "displayName": "Aniket Mahajan Contact & Opportunity Tool",
+      "type": "application/json",
+      "url": "https://aniketMahajan.vercel.app/#contact",
+      "description": "Send project inquiries, collaboration proposals, and full-time hiring opportunities to Aniket Mahajan.",
+      "tags": [
+        "portfolio",
+        "contact",
+        "developer",
+        "nlp",
+        "llm",
+        "distributed-systems"
+      ],
+      "capabilities": [
+        "send_contact_message",
+        "hire_developer",
+        "project_proposal"
+      ],
+      "representativeQueries": [
+        "How can I contact Aniket Mahajan for a Full Stack or AI engineer role?",
+        "Send a message or collaboration proposal to Aniket Mahajan",
+        "Reach out to Aniket Mahajan regarding an NLP or software engineering project"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-11-04T00:00:00Z",
+      "trustManifest": {
+        "identity": "https://aniketMahajan.vercel.app",
+        "identityType": "https"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:aniketmahajan.vercel.app:resource:developer-profile",
+      "displayName": "Aniket Mahajan Engineering Profile & Stack",
+      "type": "text/markdown",
+      "url": "https://aniketMahajan.vercel.app/llms.txt",
+      "description": "Structured overview of technical stack (React, Python, PyTorch, Docker, Django), experience at L&T and BARC, academics, and production case studies.",
+      "tags": [
+        "skills",
+        "experience",
+        "education",
+        "ai-engineer",
+        "projects"
+      ],
+      "capabilities": [
+        "get_skills",
+        "get_experience",
+        "get_projects",
+        "get_education"
+      ],
+      "representativeQueries": [
+        "What are Aniket Mahajan's technical skills and stack?",
+        "What is Aniket Mahajan's work experience at Larsen and Toubro?",
+        "What projects has Aniket Mahajan built in AI and Web Development?"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-11-04T00:00:00Z",
+      "trustManifest": {
+        "identity": "https://aniketMahajan.vercel.app",
+        "identityType": "https"
+      }
+    }
+  ]
+}
+

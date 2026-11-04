@@ -19,41 +19,25 @@ import ScrollIndicator from './components/ScrollIndicator';
 import WebsitesSection from './components/WebsitesSection.jsx';
 import GramuseApp from './websites/Gramuse/GramuseApp.jsx';
 import AureluneApp from './websites/Aurelune/AureluneApp.jsx';
-
+import SEO from './components/SEO.jsx';
 
 const PortfolioLayout = () => {
-  const words = ['Software Developer', 'Web Developer', 'Research Enthusiast', 'AI & ML Engineer', 'Philomath'];
-  const words2 = [...words, ...words];
-
   return (
     <div className="app">
       <Header />
       <Analytics />
 
-      <div className="scroll-container">
+      <main id="main-content" className="scroll-container">
         {/* HERO SECTION */}
-        <section id="home" className="section home">
-          <div className="hero-accent-circle"></div>
+        <section id="home" className="section home" aria-label="Introduction">
+          <div className="hero-accent-circle" aria-hidden="true"></div>
           <div className="content fade-in">
-            <div className="io-star-container">
-              {/* <svg className="io-star" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M50 0L56.5 38.5L94 31.5L62.5 54.5L88 84.5L50 66.5L12 84.5L37.5 54.5L6 31.5L43.5 38.5L50 0Z" fill="url(#gradient-io)" />
-                  <defs>
-                    <linearGradient id="gradient-io" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="var(--google-blue)" />
-                      <stop offset="25%" stopColor="var(--google-red)" />
-                      <stop offset="50%" stopColor="var(--google-yellow)" />
-                      <stop offset="75%" stopColor="var(--google-green)" />
-                    </linearGradient>
-                  </defs>
-                </svg> */}
-            </div>
             <span className="header-aniket">Hello, I'm Aniket Mahajan</span>
             <h1 className="Profession-name">
               Full Stack NLP Developer
             </h1>
 
-            <div className="google-dots-hero">
+            <div className="google-dots-hero" aria-hidden="true">
               <div className="dot dot-blue"></div>
               <div className="dot dot-red"></div>
               <div className="dot dot-yellow"></div>
@@ -61,57 +45,61 @@ const PortfolioLayout = () => {
             </div>
 
             <div className="footer-info">
-              <div className="footer-btn" onClick={() => window.location.href = 'mailto:aniketvm1104@gmail.com'}>
-                <MdEmail size={20} />
-                <a href="mailto:aniketvm1104@gmail.com">Contact</a>
-              </div>
-              <div className="footer-btn">
-                <MdLocationOn size={20} />
+              <a href="mailto:aniketvm1104@gmail.com" className="footer-btn" aria-label="Send email to Aniket">
+                <MdEmail size={20} aria-hidden="true" />
+                <span>Contact</span>
+              </a>
+              <div className="footer-btn" aria-label="Location: India">
+                <MdLocationOn size={20} aria-hidden="true" />
                 <span>India</span>
               </div>
-              <div
+              <a
+                href="https://github.com/Aniike-t"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="footer-btn"
-                onClick={() => window.open('https://github.com/Aniike-t', '_blank')}
+                aria-label="View Aniket's GitHub profile"
               >
-                <FaGithub size={20} />
+                <FaGithub size={20} aria-hidden="true" />
                 <span>GitHub</span>
-              </div>
-              <div
+              </a>
+              <a
+                href="https://www.linkedin.com/in/aniket-mahajan-275305243/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="footer-btn"
-                onClick={() => window.open('https://www.linkedin.com/in/aniket-mahajan-275305243/', '_blank')}
+                aria-label="View Aniket's LinkedIn profile"
               >
-                <FaLinkedin size={20} />
+                <FaLinkedin size={20} aria-hidden="true" />
                 <span>LinkedIn</span>
-              </div>
+              </a>
             </div>
           </div>
         </section>
 
         {/* ABOUT SECTION */}
-        <section id="about" className="section about">
+        <section id="about" className="section about" aria-label="About Me and Technical Skills">
           <div className="content">
             <AboutMe />
           </div>
         </section>
 
-        {/* GREPNOW FEATURED SECTION */}
-
         {/* PORTFOLIO SECTION */}
-        <section id="projects" className="section portfolio">
+        <section id="projects" className="section portfolio" aria-label="Projects and Experiments">
           <div className="content">
             <ProjectsSection />
           </div>
         </section>
 
         {/* WEBSITES SHOWCASE SECTION */}
-        <section id="websites" className="section bg-secondary">
+        <section id="websites" className="section bg-secondary" aria-label="Interactive Websites Showcase">
           <div className="content">
             <WebsitesSection />
           </div>
         </section>
 
         {/* EXPERIENCE SECTION */}
-        <section id="experience" className="section contactsection">
+        <section id="experience" className="section contactsection" aria-label="Work Experience and GitHub Activity">
           <div className="content" id="experience-section">
             <Experience />
             <GitHubActivity />
@@ -119,30 +107,25 @@ const PortfolioLayout = () => {
         </section>
 
         {/* GAMING SECTION */}
-        <section className="section bg-secondary">
+        <section id="hobbies" className="section bg-secondary" aria-label="Games and Hobbies">
           <div className="content">
             <GamingSection />
           </div>
         </section>
 
-
-
-
         <GrepNowSection />
 
-        <section id="contact" className="section contact-final">
+        <section id="contact" className="section contact-final" aria-label="Contact and Collaboration">
           <div className="content">
             <ContactSection />
           </div>
         </section>
 
-      </div>
+      </main>
       <ScrollIndicator />
     </div>
   );
 };
-
-
 
 function App() {
   const location = useLocation();
@@ -216,6 +199,7 @@ function App() {
 
   return (
     <>
+      <SEO />
       <div className="custom-cursor" id="cursor"></div>
       <ScrollToTop />
       <Routes>

@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import './ProjectDetailPage.css';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import { IoArrowBack } from "react-icons/io5";
+import SEO from './SEO';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
 
@@ -24,13 +25,12 @@ function ProjectDetailPage() {
   if (isLoading) {
     return (
       <div className="project-detail-container loading-state">
-        <div className="google-dots-hero">
+        <div className="google-dots-hero" aria-hidden="true">
           <div className="dot dot-blue"></div>
           <div className="dot dot-red"></div>
           <div className="dot dot-yellow"></div>
           <div className="dot dot-green"></div>
         </div>
-        {/* <p>Fetching Lab Data...</p> */}
       </div>
     );
   }
@@ -38,10 +38,14 @@ function ProjectDetailPage() {
   if (isError || !project) {
     return (
       <div className="project-detail-container error-state">
+        <SEO 
+          title="Project Not Found | Aniket Mahajan"
+          description="The requested project case study could not be located."
+        />
         <h2 className="gradient-text">404 | Project Misplaced</h2>
         <p>{error?.message || "Data unavailable"}</p>
         <Link to="/" className="back-link-io">
-          <IoArrowBack /> Return Home
+          <IoArrowBack aria-hidden="true" /> Return Home
         </Link>
       </div>
     );
@@ -49,13 +53,18 @@ function ProjectDetailPage() {
 
   return (
     <div className="project-detail-layout fade-in">
+      <SEO 
+        title={`${project.name} | Aniket Mahajan`}
+        description={project.summary || `Technical case study and architecture of ${project.name} built by Aniket Mahajan.`}
+      />
+
       {/* Background Accents */}
-      <div className="detail-bg-accent red"></div>
-      <div className="detail-bg-accent blue"></div>
+      <div className="detail-bg-accent red" aria-hidden="true"></div>
+      <div className="detail-bg-accent blue" aria-hidden="true"></div>
 
       <header className="detail-nav">
         <Link to="/" className="back-link-io">
-          <IoArrowBack /> <span>Back to Index</span>
+          <IoArrowBack aria-hidden="true" /> <span>Back to Index</span>
         </Link>
         <div className="nav-project-id">{project.id.toUpperCase()}</div>
       </header>
@@ -75,7 +84,7 @@ function ProjectDetailPage() {
             )}
             <h1 className="detail-title">{project.name}</h1>
           </div>
-          <div className="detail-title-line"></div>
+          <div className="detail-title-line" aria-hidden="true"></div>
           <p className="detail-summary">{project.summary}</p>
 
           <div className="detail-meta-pills">
@@ -87,15 +96,16 @@ function ProjectDetailPage() {
 
         {/* MEDIA SECTION */}
         {Array.isArray(project.media) && project.media.length > 1 && (
-          <section className="detail-gallery-section">
+          <section className="detail-gallery-section" aria-label="Project Media Gallery">
             <div className="gallery-main">
               {project.media.slice(1).map((item, index) => (
                 <div key={index} className={`gallery-item ${item.type === 'video/mp4' ? 'video' : 'image'}`}>
                   {item.type === 'image' ? (
-                    <img src={item.url} alt={`${project.name} screenshot`} />
+                    <img src={item.url} alt={`${project.name} screenshot ${index + 1}`} />
                   ) : (
-                    <video autoPlay muted loop playsInline>
+                    <video autoPlay muted loop playsInline aria-label={`${project.name} video demonstration`}>
                       <source src={item.url} type="video/mp4" />
+                      <track kind="captions" srcLang="en" label="No audio" default />
                     </video>
                   )}
                 </div>
@@ -124,8 +134,8 @@ function ProjectDetailPage() {
             <div className="content-card repo-card">
               <h3>Collaborate</h3>
               <p>Explore the source code on GitHub or contribute to the project repository.</p>
-              <a href={project.github_repo} target="_blank" rel="noopener noreferrer" className="github-btn-io">
-                <FaGithub /> <span>Repository</span> <FaExternalLinkAlt size={12} />
+              <a href={project.github_repo} target="_blank" rel="noopener noreferrer" className="github-btn-io" aria-label={`View ${project.name} GitHub repository`}>
+                <FaGithub aria-hidden="true" /> <span>Repository</span> <FaExternalLinkAlt size={12} aria-hidden="true" />
               </a>
             </div>
           </aside>
@@ -133,7 +143,7 @@ function ProjectDetailPage() {
       </main>
 
       <footer className="detail-footer">
-        <div className="footer-line"></div>
+        <div className="footer-line" aria-hidden="true"></div>
         <p>© 2026 Aniket Mahajan</p>
       </footer>
     </div>

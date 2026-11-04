@@ -14,7 +14,7 @@
     filter: blur(150px);
     opacity: 0.03;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
 }
 
 .exp-bg-glow.blue {

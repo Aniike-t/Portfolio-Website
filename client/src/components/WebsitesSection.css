@@ -1,162 +1,301 @@
 .websites-section-container {
-  padding: 4rem 0;
+  padding: 5rem 0;
   width: 100%;
+  position: relative;
 }
 
-.section-header {
-  margin-bottom: 3rem;
+.websites-header-block {
+  margin-bottom: 3.5rem;
   text-align: left;
 }
 
+.websites-eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--google-blue);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
 .websites-title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 1rem;
   color: var(--text-primary);
+  line-height: 1.15;
 }
 
 .websites-subtitle {
   font-size: var(--fs-base);
   color: var(--text-secondary);
-  max-width: 600px;
-  line-height: 1.6;
+  max-width: 650px;
+  line-height: 1.65;
 }
 
 .websites-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2.2rem;
   width: 100%;
 }
 
 @media (max-width: 768px) {
   .websites-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.8rem;
   }
 }
 
-.website-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 2rem;
-  cursor: pointer;
+/* =========================================================
+   Showcase Card Component
+   ========================================================= */
+
+.showcase-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+  background: rgba(18, 18, 22, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
   overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              background 0.4s ease;
 }
 
-.website-card::before {
-  content: '';
+/* Subtle corner gradient blooming */
+.showcase-ambient-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle at top right, rgba(var(--card-accent-rgb), 0.16), transparent 70%);
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Accent top highlight */
+.showcase-accent-line {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 4px;
-  background: var(--card-accent);
-  opacity: 0.3;
-  transition: opacity 0.4s ease;
+  height: 3px;
+  background: linear-gradient(90deg, var(--card-accent), rgba(var(--card-accent-rgb), 0.2) 60%, transparent);
+  opacity: 0.6;
+  transition: opacity 0.4s ease, height 0.3s ease;
 }
 
-.website-card:hover {
+.showcase-card:hover {
   transform: translateY(-8px);
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
-              0 0 30px rgba(var(--card-accent), 0.05);
+  background: rgba(22, 22, 28, 0.9);
+  border-color: rgba(var(--card-accent-rgb), 0.4);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.8),
+              0 0 35px -8px rgba(var(--card-accent-rgb), 0.25);
 }
 
-.website-card:hover::before {
+.showcase-card:hover .showcase-ambient-glow {
   opacity: 1;
+  transform: scale(1.15);
 }
 
-.card-top {
+.showcase-card:hover .showcase-accent-line {
+  opacity: 1;
+  height: 4px;
+}
+
+/* Inner padding container */
+.showcase-inner {
+  position: relative;
+  z-index: 2;
+  padding: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Top bar: Icon Box + Category Badge */
+.showcase-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.8rem;
 }
 
-.card-icon-wrapper {
-  background: rgba(255, 255, 255, 0.04);
-  padding: 10px;
-  border-radius: 12px;
+.showcase-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(var(--card-accent-rgb), 0.12);
+  border: 1px solid rgba(var(--card-accent-rgb), 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
 }
 
-.website-card:hover .card-icon-wrapper {
-  transform: scale(1.1) rotate(5deg);
+.showcase-card:hover .showcase-icon-box {
+  transform: scale(1.08) rotate(4deg);
+  background: rgba(var(--card-accent-rgb), 0.2);
 }
 
-.card-badge {
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
+.showcase-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.85);
   background: rgba(255, 255, 255, 0.05);
-  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 5px 12px;
   border-radius: 100px;
+  backdrop-filter: blur(8px);
 }
 
-.card-title {
-  font-size: 1.75rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-}
-
-.card-desc {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+/* Body / Typography */
+.showcase-body {
+  margin-bottom: 1.6rem;
   flex-grow: 1;
 }
 
-.card-tags {
+.showcase-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  gap: 12px;
+}
+
+.showcase-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.showcase-card:hover .showcase-title {
+  color: #ffffff;
+}
+
+.showcase-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--card-accent);
+  background: rgba(var(--card-accent-rgb), 0.1);
+  border: 1px solid rgba(var(--card-accent-rgb), 0.2);
+  padding: 3px 8px;
+  border-radius: 100px;
+}
+
+.showcase-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--card-accent);
+  box-shadow: 0 0 8px var(--card-accent);
+  animation: showcasePulse 2s infinite ease-in-out;
+}
+
+@keyframes showcasePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.showcase-desc {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Tags */
+.showcase-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
-.card-tag {
+.showcase-tag {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.75);
   background: rgba(255, 255, 255, 0.04);
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.02);
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
-.website-card:hover .card-tag {
-  border-color: rgba(255, 255, 255, 0.05);
+.showcase-card:hover .showcase-tag {
+  border-color: rgba(var(--card-accent-rgb), 0.25);
+  background: rgba(var(--card-accent-rgb), 0.06);
+  color: #ffffff;
 }
 
-.card-footer {
+/* Footer & Call-to-Action */
+.showcase-footer {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--card-accent);
+  justify-content: space-between;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   margin-top: auto;
 }
 
-.launch-arrow {
-  transition: transform 0.3s ease;
+.showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--card-accent);
 }
 
-.website-card:hover .launch-arrow {
-  transform: translateX(6px);
+.showcase-cta-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(var(--card-accent-rgb), 0.12);
+  border: 1px solid rgba(var(--card-accent-rgb), 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.showcase-card:hover .showcase-cta-arrow {
+  transform: translate(3px, -3px);
+  background: var(--card-accent);
+  color: #000000;
+}
+
+@media (max-width: 480px) {
+  .showcase-inner {
+    padding: 1.6rem;
+  }
+
+  .showcase-title {
+    font-size: 1.65rem;
+  }
+
+  .showcase-top {
+    margin-bottom: 1.4rem;
+  }
 }

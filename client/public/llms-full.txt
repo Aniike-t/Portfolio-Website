@@ -1,0 +1,48 @@
+# Aniket Mahajan — Comprehensive Portfolio Context
+
+> Full Stack Developer & AI Researcher specializing in Natural Language Processing (NLP), Large Language Models (LLMs), distributed systems, and scalable modern web architectures.
+
+## Biography
+Aniket Mahajan is an engineer and researcher who bridges technical complexity with scalable architecture. He develops cross-platform applications, performs research in Large Language Models, and builds production-grade distributed systems.
+
+## Contact Information
+- Email: aniketvm1104@gmail.com
+- Mobile: +91 7738185520
+- GitHub: https://github.com/Aniike-t
+- LinkedIn: https://www.linkedin.com/in/aniket-mahajan-275305243/
+- Location: Mumbai, India
+
+## Technical Stack
+- Mobile & Web: React, React Native, Expo, Flutter, JavaScript, HTML5, CSS3
+- AI & Machine Learning: Natural Language Processing (NLP), Large Language Models (LLMs), PyTorch, Google Genkit, Google ADK
+- Systems & Backends: Python, C, Flask, Django, Docker, REST APIs, WebSockets, System Design
+- Cloud & Databases: PostgreSQL, MongoDB, Amazon RDS, DynamoDB, Firebase, Redis, AWS, Cloudflare
+- Game & Engine Development: Godot Engine, Unity C#, Game Mechanics
+- Tools & VCS: Git, GitHub, Linux, Vite
+
+## Education
+- B.E. in Information Technology, Vidyalankar Institute of Technology (CGPA 9.48 / 10.0)
+- Minor in AI & Machine Learning, Vidyalankar Institute of Technology (CGPA 9.00 / 10.0)
+
+## Professional Experience
+### Larsen & Toubro — Software Developer
+- Period: Nov 2025 - Present
+- Business Unit: PES - Research and Development, Mumbai, India
+- Key Achievements:
+  - Engineered cross-platform map communication application adhering to DRDO security requirements.
+  - Configured and optimized base maptile server for offline low-latency network environments.
+  - Implemented low-latency REST APIs and WebSockets.
+  - Optimized data serialization using zigzag varints and geospatial indexing (H3 & S2).
+
+### Bhabha Atomic Research Centre (BARC) — Project Trainee
+- Period: June 2024 - July 2024
+- Unit: Survey Management Systems, Mumbai, India
+- Key Achievements:
+  - Developed web-based Survey Management System using PHP, MySQL, JavaScript, and Bootstrap.
+  - Hardened authentication and data validation workflows.
+
+## Live Applications & Showcases
+- gREP (https://grepnow.in/): Android vocabulary learning ecosystem with Spaced Repetition Algorithms.
+- Gramuse (https://aniketMahajan.vercel.app/websites/gramuse): Organic grocery e-commerce platform.
+- Aurelune (https://aniketMahajan.vercel.app/websites/aurelune): Luxury editorial fashion showcase.
+

@@ -1,0 +1,19 @@
+# Robots.txt for Aniket Mahajan Portfolio
+User-agent: *
+Allow: /
+
+# AI Crawlers & Agents
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://aniketMahajan.vercel.app/sitemap.xml
+

@@ -4,16 +4,17 @@
   --bg-primary: #000000;
   --bg-secondary: #111111;
   --text-primary: #ffffff;
-  --text-secondary: #9aa0a6;
-  --google-blue: #1a73e8;
-  --google-red: #ea4335;
-  --google-yellow: #fbbc04;
-  --google-green: #34a853;
+  --text-secondary: #a8b0b8;
+  /* Accessible color values for dark themes (WCAG AAA contrast > 7:1) */
+  --google-blue: #8ab4f8;
+  --google-red: #f28b82;
+  --google-yellow: #fdd663;
+  --google-green: #81c995;
   --accent-color: var(--google-blue);
   --font-main: 'Outfit', sans-serif;
   --transition-smooth: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
   
-  /* Responsive Font Sizes - Only used where needed */
+  /* Responsive Font Sizes */
   --fs-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   --fs-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
   --fs-base: clamp(1rem, 0.95rem + 0.45vw, 1.125rem);
@@ -25,8 +26,6 @@
   --fs-huge: clamp(3.5rem, 3rem + 8vw, 8rem);
 }
 
-
-
 @media (hover: none) and (pointer: coarse) {
   .custom-cursor {
     display: none !important;
@@ -35,7 +34,6 @@
     cursor: auto !important;
   }
 }
-
 
 * {
   box-sizing: border-box;
@@ -52,7 +50,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   cursor: none;
-  /* Keep the custom cursor if user wants it */
 }
 
 ::-webkit-scrollbar {

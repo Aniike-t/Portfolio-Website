@@ -161,7 +161,9 @@
         border-radius: 20px;
     }
 
-    .skill-group h4 {
+    .skill-group h4,
+.skill-group h3,
+.skill-group-title {
         font-size: 0.7rem;
         margin-bottom: 0.8rem;
     }
@@ -179,7 +181,9 @@
     min-width: 250px;
 }
 
-.skill-group h4 {
+.skill-group h4,
+.skill-group h3,
+.skill-group-title {
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--text-secondary);

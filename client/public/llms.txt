@@ -1,0 +1,28 @@
+# Aniket Mahajan — Portfolio
+
+> Full Stack Developer & AI Researcher specializing in Natural Language Processing (NLP), Large Language Models (LLMs), distributed systems, and modern web architectures.
+
+Aniket Mahajan is an engineer and researcher who bridges technical complexity with scalable architecture. He develops cross-platform applications, performs research in Large Language Models, and builds production-grade distributed systems.
+
+## Key Sections
+- [Home](https://aniketMahajan.vercel.app/#home): Overview of Aniket Mahajan, location (Mumbai, India), and social links.
+- [About & Skills](https://aniketMahajan.vercel.app/#about): Comprehensive engineering skills covering Mobile & Web, AI/ML, Systems, Cloud & Data, and Academics.
+- [Projects](https://aniketMahajan.vercel.app/#projects): Engineering experiments, AI applications, and deep case studies.
+- [Interactive Websites](https://aniketMahajan.vercel.app/#websites): Production-grade showcase web applications.
+- [Experience](https://aniketMahajan.vercel.app/#experience): Work history at Larsen & Toubro (PES R&D) and Bhabha Atomic Research Centre (BARC).
+- [Contact](https://aniketMahajan.vercel.app/#contact): Interactive form and channels to get in touch for software roles and collaborations.
+
+## Interactive Showcases
+- [Gramuse](https://aniketMahajan.vercel.app/websites/gramuse): Organic grocery e-commerce platform with real-time filtering, cart management, and checkout pipeline.
+- [Aurelune](https://aniketMahajan.vercel.app/websites/aurelune): Luxury editorial fashion platform showcasing lookbook transitions, curated categories, and minimalist design systems.
+
+## Professional Experience
+- [Larsen & Toubro](https://aniketMahajan.vercel.app/#experience): Software Developer (PES - R&D, Nov 2025 - Present) specializing in map communication systems, intranet servers, WebSockets, REST APIs, and geospatial indexing with H3/S2.
+- [Bhabha Atomic Research Centre (BARC)](https://aniketMahajan.vercel.app/#experience): Project Trainee (Survey Management Systems, June 2024 - July 2024).
+
+## Featured Applications
+- [gREP Vocabulary Ecosystem](https://grepnow.in/): Android and web vocabulary mastery platform utilizing proprietary Spaced Repetition Algorithms.
+
+## Optional
+- [Full Context / LLMs Full](https://aniketMahajan.vercel.app/llms-full.txt): Complete detailed profile, stack catalog, and project descriptions.
+- [Agentic Resource Discovery](https://aniketMahajan.vercel.app/.well-known/ard.json): ARD manifest exposing site capabilities for AI agents.

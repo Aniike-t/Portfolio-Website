@@ -1,7 +1,6 @@
 import React from 'react';
 import './Experience.css';
-import { FaDownload, FaBriefcase, FaBuilding, FaMapMarkedAlt } from 'react-icons/fa';
-import { SiPostgresql, SiGithub } from 'react-icons/si';
+import { FaDownload, FaBriefcase, FaBuilding } from 'react-icons/fa';
 
 const experiences = [
   {
@@ -39,17 +38,17 @@ const Experience = () => {
   return (
     <div className="experience-io-container">
       {/* Background Glows */}
-      <div className="exp-bg-glow blue"></div>
-      <div className="exp-bg-glow red"></div>
+      <div className="exp-bg-glow blue" aria-hidden="true"></div>
+      <div className="exp-bg-glow red" aria-hidden="true"></div>
 
       <div className="experience-header-io">
         <div className="header-left">
           <span className="section-subtitle">JOURNEY</span>
-          <h1 className="section-title">Professional <span className="gradient-text">Experience</span></h1>
+          <h2 className="section-title">Professional <span className="gradient-text">Experience</span></h2>
           <div className="section-line"></div>
         </div>
-        <a href="/resume.pdf" download="Aniket_Mahajan_Resume.pdf" className="resume-btn-io">
-          <FaDownload /> <span>Download CV</span>
+        <a href="/resume.pdf" download="Aniket_Mahajan_Resume.pdf" className="resume-btn-io" aria-label="Download Aniket Mahajan Resume">
+          <FaDownload aria-hidden="true" /> <span>Download CV</span>
         </a>
       </div>
 
@@ -58,8 +57,8 @@ const Experience = () => {
           <div key={index} className="experience-card fade-in" style={{ animationDelay: `${index * 0.2}s` }}>
             <div className="card-header">
               <div className="company-info">
-                <div className="company-logo">
-                  {exp.company === 'Larsen & Toubro' ? <FaBuilding /> : <FaBriefcase />}
+                <div className="company-logo" aria-hidden="true">
+                  {exp.company === 'Larsen & Toubro' ? <FaBuilding aria-hidden="true" /> : <FaBriefcase aria-hidden="true" />}
                 </div>
                 <div>
                   <h3>{exp.role}</h3>
@@ -86,7 +85,7 @@ const Experience = () => {
               </div>
             </div>
 
-            <div className="card-footer-accent" style={{ background: index === 0 ? 'var(--google-blue)' : 'var(--google-green)' }}></div>
+            <div className="card-footer-accent" style={{ background: index === 0 ? 'var(--google-blue)' : 'var(--google-green)' }} aria-hidden="true"></div>
           </div>
         ))}
       </div>
