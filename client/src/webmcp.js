@@ -91,15 +91,27 @@ export const webmcpTools = [
       readOnlyHint: false,
       consequentialHint: true
     },
-    execute: async (params) => {
-      const apiUrl = import.meta.env.VITE_API_URL || '';
-      const response = await fetch(`${apiUrl}/user_contactus`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(params)
-      });
-      const data = await response.json();
-      return JSON.stringify(data);
+    execute: async (params = {}) => {
+      const { name, email, mobile, message } = params;
+      if (!name?.trim() || !email?.trim() || !message?.trim()) {
+        return JSON.stringify({ ok: false, error: 'Missing required fields: name, email, and message are required.' });
+      }
+
+      try {
+        const apiUrl = import.meta.env.VITE_API_URL || '';
+        const response = await fetch(`${apiUrl}/user_contactus`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name.trim(), email: email.trim(), mobile: mobile?.trim() || '', message: message.trim() })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          return JSON.stringify({ ok: false, status: response.status, error: data.error || 'Failed to send message.' });
+        }
+        return JSON.stringify({ ok: true, ...data });
+      } catch (err) {
+        return JSON.stringify({ ok: false, error: err?.message || 'Network error while sending message.' });
+      }
     }
   },
   {
@@ -130,73 +142,62 @@ export const webmcpTools = [
   }
 ];
 
+function createModelContext(toolMap) {
+  return {
+    tools: toolMap,
+    registerTool(tool) {
+      if (tool?.name) this.tools.set(tool.name, tool);
+      return true;
+    },
+    getRegisteredTools() {
+      return Array.from(this.tools.values());
+    }
+  };
+}
+
+function registerToolsOnTarget(target, tools, label) {
+  if (typeof target?.registerTool !== 'function') return;
+  for (const tool of tools) {
+    try {
+      target.registerTool(tool);
+    } catch (err) {
+      console.debug(`${label}.registerTool:`, err);
+    }
+  }
+}
+
 export function initWebMCP() {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || window.__webmcpInitialized) return;
+  window.__webmcpInitialized = true;
 
-  const toolMap = new Map();
-  webmcpTools.forEach(tool => toolMap.set(tool.name, tool));
+  const toolMap = new Map(webmcpTools.map((tool) => [tool.name, tool]));
+  const context = createModelContext(toolMap);
 
-  // 1. Setup window.webmcp and window.__webmcp_tools
   window.webmcp = {
     tools: webmcpTools,
-    getTools: () => webmcpTools,
-    registerTool: (tool) => {
-      toolMap.set(tool.name, tool);
-      return true;
-    }
+    getTools: () => Array.from(toolMap.values()),
+    registerTool: (tool) => context.registerTool(tool)
   };
   window.__webmcp_tools = webmcpTools;
 
-  // 2. Register with document.modelContext (Chrome standard target)
   if (!document.modelContext) {
-    document.modelContext = {
-      tools: toolMap,
-      registerTool: function (tool) {
-        this.tools.set(tool.name, tool);
-        return true;
-      },
-      getRegisteredTools: function () {
-        return Array.from(this.tools.values());
-      }
-    };
-  } else if (typeof document.modelContext.registerTool === 'function') {
-    webmcpTools.forEach(tool => {
-      try {
-        document.modelContext.registerTool(tool);
-      } catch (e) {
-        console.debug('document.modelContext.registerTool:', e);
-      }
-    });
+    document.modelContext = context;
+  } else {
+    registerToolsOnTarget(document.modelContext, webmcpTools, 'document.modelContext');
   }
 
-  // 3. Register with navigator.modelContext (Navigator standard target)
   if (!navigator.modelContext) {
     try {
       Object.defineProperty(navigator, 'modelContext', {
-        value: {
-          tools: toolMap,
-          registerTool: function (tool) {
-            this.tools.set(tool.name, tool);
-            return true;
-          },
-          getRegisteredTools: function () {
-            return Array.from(this.tools.values());
-          }
-        },
+        value: context,
         configurable: true,
         writable: true
       });
     } catch {
       // Ignored if navigator is frozen
     }
-  } else if (typeof navigator.modelContext.registerTool === 'function') {
-    webmcpTools.forEach(tool => {
-      try {
-        navigator.modelContext.registerTool(tool);
-      } catch (e) {
-        console.debug('navigator.modelContext.registerTool:', e);
-      }
-    });
+  } else {
+    registerToolsOnTarget(navigator.modelContext, webmcpTools, 'navigator.modelContext');
   }
 }
 

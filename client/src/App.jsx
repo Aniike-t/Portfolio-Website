@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import Lenis from 'lenis';
 import './App.css';
 import Header from './components/Header.jsx';
 import { MdLocationOn, MdEmail } from 'react-icons/md';
@@ -22,6 +23,27 @@ import AureluneApp from './websites/Aurelune/AureluneApp.jsx';
 import SEO from './components/SEO.jsx';
 
 const PortfolioLayout = () => {
+  useEffect(() => {
+    const container = document.getElementById('main-content');
+    if (!container) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const lenis = new Lenis({
+      wrapper: container,
+      content: container,
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      autoRaf: true,
+    });
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
   return (
     <div className="app">
       <Header />

@@ -62,8 +62,6 @@ a {
 .scroll-container {
   height: 100vh;
   overflow-y: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
 }
 
 .section {
@@ -72,7 +70,6 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-  scroll-snap-align: start;
   position: relative;
   padding: 80px 40px;
 }
@@ -82,7 +79,6 @@ a {
   .section {
     min-height: 100vh;
     padding: 105px 10px;
-    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
