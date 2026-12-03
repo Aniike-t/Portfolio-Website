@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import './App.css';
@@ -23,23 +23,33 @@ import AureluneApp from './websites/Aurelune/AureluneApp.jsx';
 import SEO from './components/SEO.jsx';
 
 const PortfolioLayout = () => {
+  const wrapperRef = useRef(null);
+  const contentRef = useRef(null);
+
   useEffect(() => {
-    const container = document.getElementById('main-content');
-    if (!container) return;
+    const wrapper = wrapperRef.current;
+    const content = contentRef.current;
+    if (!wrapper || !content) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      wrapper: container,
-      content: container,
+      wrapper,
+      content,
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       autoRaf: true,
     });
 
+    const resizeObserver = new ResizeObserver(() => {
+      lenis.resize();
+    });
+    resizeObserver.observe(content);
+
     return () => {
+      resizeObserver.disconnect();
       lenis.destroy();
     };
   }, []);
@@ -49,7 +59,8 @@ const PortfolioLayout = () => {
       <Header />
       <Analytics />
 
-      <main id="main-content" className="scroll-container">
+      <main id="main-content" className="scroll-container" ref={wrapperRef}>
+        <div ref={contentRef}>
         {/* HERO SECTION */}
         <section id="home" className="section home" aria-label="Introduction">
           <div className="hero-accent-circle" aria-hidden="true"></div>
@@ -142,7 +153,7 @@ const PortfolioLayout = () => {
             <ContactSection />
           </div>
         </section>
-
+        </div>
       </main>
       <ScrollIndicator />
     </div>

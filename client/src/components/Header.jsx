@@ -15,7 +15,7 @@ function Header() {
 
   return (
     <header className={`header-container ${isMenuOpen ? 'menu-active' : ''}`}>
-      <a href="#home" className="logo-io" aria-label="Aniket Mahajan Portfolio Home">AM</a>
+      {/* <a href="#home" className="logo-io" aria-label="Aniket Mahajan Portfolio Home">AM</a> */}
 
       <nav className={`navbar-io ${isMenuOpen ? 'nav-active' : ''}`} aria-label="Main Navigation">
         <a href="#home" onClick={closeMenu}>Home</a>
